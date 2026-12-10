@@ -45,6 +45,10 @@
     $$('[data-lang-switch]').forEach(b => {
       $$('[data-l]', b).forEach(s => s.classList.toggle('on', s.dataset.l === lang));
       b.setAttribute('aria-label', lang === 'tr' ? 'Switch to English' : 'Türkçeye geç');
+      // a real link to the other language, so crawlers can follow it; clicks are handled in place below
+      const other = lang === 'tr' ? 'en' : 'tr';
+      b.setAttribute('href', PATHS[other]);
+      b.setAttribute('hreflang', other);
     });
     $('#source').href = S.contact.source;
   }
@@ -478,7 +482,7 @@
     };
     setMenu(false);
     btn.addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
-    $('#nav').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+    $('#nav').addEventListener('click', e => { if (e.target.closest('a:not([data-lang-switch])')) setMenu(false); });
     addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
     return { relabel: () => setMenu(document.body.classList.contains('menu-open')) };
@@ -721,7 +725,10 @@
     sc.relabel();
   }
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-lang-switch]')) setLang(lang === 'tr' ? 'en' : 'tr');
+    if (!e.target.closest('[data-lang-switch]')) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // let new-tab clicks follow the link
+    e.preventDefault();
+    setLang(lang === 'tr' ? 'en' : 'tr');
   });
   fine.addEventListener('change', applyStatic);
 
