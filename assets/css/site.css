@@ -125,7 +125,7 @@ svg, canvas { display: block; }
 
 .hdr-tools { display: flex; align-items: center; gap: 10px; }
 .lang {
-  display: inline-flex; gap: 8px; padding: 8px 10px; cursor: pointer;
+  display: inline-flex; gap: 8px; padding: 8px 10px; cursor: pointer; text-decoration: none;
   font: 500 13px/1 var(--mono); color: var(--muted);
   background: none; border: 1px solid var(--line); border-radius: 4px;
 }
